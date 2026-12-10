@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Dossier // Mark Jay O Visto</title>
+
+  <!-- Google Font: JetBrains Mono / Orbitron -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-color: #050811;
+      --card-bg: rgba(10, 16, 30, 0.85);
+      --neon-cyan: #00f0ff;
+      --neon-pink: #ff0055;
+      --neon-yellow: #fcee0a;
+      --neon-green: #05ffa1;
+      --text-main: #c9d1d9;
+      --border-cyan: rgba(0, 240, 255, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Share Tech Mono', monospace;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Cyber Scanline Overlay */
+    .scanline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.25) 50%
+      ), linear-gradient(
+        90deg,
+        rgba(255, 0, 0, 0.03),
+        rgba(0, 255, 0, 0.01),
+        rgba(0, 0, 255, 0.03)
+      );
+      background-size: 100% 4px, 6px 100%;
+      z-index: 10;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header Panel */
+    .cyber-header {
+      background: var(--card-bg);
+      border: 1px solid var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.25), inset 0 0 15px rgba(0, 240, 255, 0.1);
+      padding: 30px;
+      position: relative;
+      clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px));
+      margin-bottom: 30px;
+    }
+
+    .sys-tag {
+      font-size: 12px;
+      color: var(--neon-green);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.4rem;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+      margin-bottom: 5px;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background: rgba(255, 0, 85, 0.15);
+      border: 1px solid var(--neon-pink);
+      color: var(--neon-pink);
+      padding: 4px 12px;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .typing-box {
+      margin-top: 15px;
+      font-size: 15px;
+      color: var(--neon-yellow);
+    }
+
+    /* Sections / Cards */
+    .cyber-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .cyber-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-cyan);
+      padding: 24px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .card-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      color: var(--neon-cyan);
+      border-bottom: 1px solid var(--border-cyan);
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title span {
+      font-size: 11px;
+      color: var(--neon-pink);
+    }
+
+    /* Cyber List */
+    .cyber-list {
+      list-style: none;
+    }
+
+    .cyber-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .cyber-list li::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      color: var(--neon-green);
+      font-weight: bold;
+    }
+
+    /* Terminal Console */
+    .terminal-section {
+      background: #020409;
+      border: 1px solid var(--neon-green);
+      box-shadow: 0 0 15px rgba(5, 255, 161, 0.15);
+      padding: 20px;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .terminal-bar {
+      display: flex;
+      justify-content: space-between;
+      color: var(--neon-green);
+      border-bottom: 1px dashed rgba(5, 255, 161, 0.4);
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+    }
+
+    .status-active {
+      color: var(--neon-green);
+      animation: blink 1.2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* Interactive Button */
+    .cyber-btn {
+      background: transparent;
+      border: 1px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      font-family: 'Orbitron', sans-serif;
+      padding: 10px 20px;
+      font-size: 13px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: 0.2s all;
+      margin-top: 15px;
+      display: inline-block;
+    }
+
+    .cyber-btn:hover {
+      background: var(--neon-cyan);
+      color: #000;
+      box-shadow: 0 0 15px var(--neon-cyan);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0;
+      color: #556075;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scanline"></div>
+
+  <div class="container">
+    
+    <!-- Header / Identification -->
+    <header class="cyber-header">
+      <div class="sys-tag">// CLASSIFIED PERSONNEL DOSSIER</div>
+      <h1>Mark Jay O Visto</h1>
+      <div>
+        <span class="role-badge">Philippine Marine Corps</span>
+        <span class="role-badge" style="border-color: var(--neon-cyan); color: var(--neon-cyan);">Grenadier</span>
+      </div>
+
+      <div class="typing-box">
+        <span id="typewriter"></span><span class="status-active">_</span>
+      </div>
+    </header>
+
+    <!-- Grid: Skills & Goals -->
+    <div class="cyber-grid">
+      
+      <!-- Skills -->
+      <section class="card">
+        <h2 class="card-title">
+          SKILL_MODULES <span>[v1.0]</span>
+        </h2>
+        <ul class="cyber-list">
+          <li>Basic Computer Knowledge</li>
+          <li>Microsoft Word Operation</li>
+          <li>Microsoft Excel Data Entry</li>
+          <li>HTML5 & CSS3 Architecture (In Training)</li>
+        </ul>
+      </section>
+
+      <!-- Goals -->
+      <section class="card">
+        <h2 class="card-title">
+          CORE_OBJECTIVES <span>[PRIORITY: HIGH]</span>
+        </h2>
+        <ul class="cyber-list">
+          <li>Master Modern Web Development</li>
+          <li>Upgrade Technical & Tactical Career Skills</li>
+          <li>Deploy Fully Functional Personal Portfolio</li>
+          <li>Explore Cyber Systems & Programming</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <!-- Live Terminal / System Status -->
+    <section class="terminal-section">
+      <div class="terminal-bar">
+        <span>TERMINAL_OUTPUT: SECURE_CHANNEL</span>
+        <span class="status-active">● ONLINE</span>
+      </div>
+      <p style="color: var(--neon-green);">> TARGET: Government Service / Philippine Marines</p>
+      <p style="color: #8b949e;">> STATUS: Transitioning into Developer Skillset...</p>
+      <p id="system-log" style="color: var(--neon-cyan); margin-top: 10px;">> Ready for deployment.</p>
+
+      <button class="cyber-btn" onclick="runDiagnostics()">Execute Diagnostics</button>
+    </section>
+
+    <footer>
+      SECURE SYSTEM PROTOCOL &bull; MARK JAY O VISTO &bull; 2026
+    </footer>
+
+  </div>
+
+  <!-- JavaScript Interaction -->
+  <script>
+    // 1. Typewriter Effect
+    const quotes = [
+      "Government Employee & Marine Corps Grenadier.",
+      "Currently mastering HTML, CSS, and Web Technologies.",
+      "Building the next-gen digital portfolio..."
+    ];
+    let quoteIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typewriterElement = document.getElementById("typewriter");
+
+    function type() {
+      const currentQuote = quotes[quoteIndex];
+      
+      if (isDeleting) {
+        typewriterElement.textContent = currentQuote.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typewriterElement.textContent = currentQuote.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 30 : 70;
+
+      if (!isDeleting && charIndex === currentQuote.length) {
+        speed = 1800; // Hintay bago burahin
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        quoteIndex = (quoteIndex + 1) % quotes.length;
+        speed = 400;
+      }
+
+      setTimeout(type, speed);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      type();
+    });
+
+    // 2. Terminal Interactive Function
+    function runDiagnostics() {
+      const log = document.getElementById("system-log");
+      log.textContent = "> INITIALIZING DIAGNOSTICS...";
+      
+      setTimeout(() => {
+        log.textContent = "> CHECKING CORE SKILLS: WORD, EXCEL, BASIC COMPUTING [OK]";
+      }, 700);
+
+      setTimeout(() => {
+        log.textContent = "> WEB DEVELOPMENT STACK: LEARNING PROGRESS 100% ON TRACK.";
+      }, 1500);
+
+      setTimeout(() => {
+        log.textContent = "> ALL SYSTEMS OPERATIONAL. READY TO CODE.";
+      }, 2300);
+    }
+  </script>
+</body>
+</html>
